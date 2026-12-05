@@ -67,8 +67,8 @@
 - 投手の位置は対戦打者の左右で変わる（3D地図では切り替えて見られる）。
 
 経緯：探索の過程（球面への投影、多変量スペクトル分解、二つの扇など）は
-[pitch-vectors](https://github.com/seal-husband/pitch-vectors) にある。このリポジトリは、
-そこから記事に必要な部分だけを取り出して番号を振り直したもの。結果は同じ。
+[`explore/`](explore/README.md) にある（もとは別リポジトリ pitch-vectors だったものを統合した）。
+`src/` は、そこから記事に必要な部分だけを取り出して番号を振り直したもの。結果は同じ。
 その前身の `baseball-atlas` は球種を「横・縦・遅さ」の三つの箱に束ねて軸にしていた。
 
 ## 構成
@@ -79,9 +79,12 @@ pitching-atlas/
 ├── src/                解析スクリプトと共通モジュール（paths.py, common.py, fourparts.py）
 ├── data/               Statcast の一球データ（各自で取得、リポジトリには含めない）
 ├── output/             中間結果と表（*.parquet, *.npz, *.csv。再生成できるので含めない）
+│   ├── explore/        探索スクリプトの中間結果（含めない）
 │   └── figures/        図（ファイル名の先頭はそれを描くスクリプトの番号）
-│       └── note/       note 記事用の4枚（15 が描く）
-└── web/                ページ（three.html：投手の地図、cloud.html：全投球の雲）。データ *_data.js は 08・16 が書き出す（含めない）
+│       ├── note/       note 記事用の4枚（15 が描く）
+│       └── explore/    探索スクリプトの図（番号は explore/src/ のもの）
+├── web/                ページ（three.html：投手の地図、cloud.html：全投球の雲）。データ *_data.js は 08・16 が書き出す（含めない）
+└── explore/            探索の記録：スクリプト（src/）、ページ（web/）、run_all.py。explore/README.md 参照
 ```
 
 ```
@@ -91,7 +94,7 @@ src/02_plane_height.py     投手ごとの PP の高さ C → output/plane_heigh
 src/03_stuff_standin.py    代用Stuff（物理量だけで1球の得点価値を予測）と、PP からのずれ・C と成績
 src/04_pitch_table.py      全投球を PP 上の座標に → output/pitches_pp_2026.parquet
 src/05_peaks.py            投手ごとのラベルなしピーク検出（3次元 mean shift＋持続性による合併）
-src/06_valleys.py          ピークを結ぶ線上の谷：腕側とグラブ側の間だけに谷がある
+src/06_valleys.py          ピークを結ぶ線上の谷：腕側とグラブ側の間だけに谷がある（引数 0.9 で純度 0.9 以上のピークだけ → 06_valleys_pure.png）
 src/07_four_numbers.py     フォーシーム基準（投げない投手は換算）と4つの数（腕側・グラブ側 × 横・縦、側の割合）
 src/08_map.py              地図の3軸（対数比）→ web/three_data.js
 src/09_separation.py       4人の位置のぶれ（再標本化）と組ごとの隔たり、近い投手
@@ -130,6 +133,13 @@ python run_all.py                        # 全スクリプト（約7分）。pyt
 cd web
 python -m http.server 8000               # http://localhost:8000/three.html、cloud.html
 ```
+
+## 探索の記録（explore/）
+
+記事に使わなかった探索（球面への投影、平面の当てはめ方の比較、Savant との比較、多変量スペクトル分解、
+二つの扇、4つの数を減らす候補）は `explore/` にある。本線の結果（`output/plane_*.npz`、ピーク、4つの数）を
+使うので、`python run_all.py` のあとで `python explore/run_all.py` を実行する（約15分）。
+内容とページの一覧は [explore/README.md](explore/README.md)。
 
 ## データとライセンス
 
