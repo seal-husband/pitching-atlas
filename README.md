@@ -66,9 +66,10 @@
 - 代用Stuff は本物の Stuff+ ではない（物理量だけで1球の得点価値を予測した簡易版）。
 - 投手の位置は対戦打者の左右で変わる（3D地図では切り替えて見られる）。
 
-経緯：探索の過程（球面への投影、多変量スペクトル分解、二つの扇など）は
-[pitch-vectors](https://github.com/seal-husband/pitch-vectors) にある。このリポジトリは、
-そこから記事に必要な部分だけを取り出して番号を振り直したもの。結果は同じ。
+経緯：記事の本筋は `src/01`〜`16`。そこに至る探索の過程（球面への投影、多変量スペクトル分解、
+二つの扇など）は `explore/` にある（詳細は `explore/README.md`）。探索はもとは
+[pitch-vectors](https://github.com/seal-husband/pitch-vectors) という別リポジトリで行い、
+記事に必要な部分を取り出して番号を振り直したのが `src/`、残りを移したのが `explore/`。
 その前身の `baseball-atlas` は球種を「横・縦・遅さ」の三つの箱に束ねて軸にしていた。
 
 ## 構成
@@ -81,7 +82,8 @@ pitching-atlas/
 ├── output/             中間結果と表（*.parquet, *.npz, *.csv。再生成できるので含めない）
 │   └── figures/        図（ファイル名の先頭はそれを描くスクリプトの番号）
 │       └── note/       note 記事用の4枚（15 が描く）
-└── web/                ページ（three.html：投手の地図、cloud.html：全投球の雲）。データ *_data.js は 08・16 が書き出す（含めない）
+├── web/                ページ（three.html：投手の地図、cloud.html：全投球の雲）。データ *_data.js は 08・16 が書き出す（含めない）
+└── explore/            記事に至るまでの探索（src/・output/・web/ の構成は同じ。explore/README.md）
 ```
 
 ```
@@ -113,7 +115,8 @@ pip install -r requirements.txt
 python src/00_fetch_statcast.py 2024     # Statcast を1日ずつ取得（時間がかかる）
 python src/00_fetch_statcast.py 2025
 python src/00_fetch_statcast.py 2026
-python run_all.py                        # 全スクリプト（約7分）。python run_all.py 08 15 のように一部だけも可
+python run_all.py                        # 記事の全スクリプト（約7分）。python run_all.py 08 15 のように一部だけも可
+python run_all.py explore                # 探索（explore/、記事の出力を使うので記事の後に）
 ```
 
 一球単位のデータは `data/statcast_YYYY.parquet`（1シーズン1ファイル）に置かれる。別の場所に置く場合は

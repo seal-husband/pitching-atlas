@@ -5,6 +5,9 @@ data/
 output/*.parquet
 output/*.npz
 output/run_all.log
+explore/output/*.parquet
+explore/output/*.npz
+explore/output/glove_data.js
 
 __pycache__/
 *.pyc
@@ -12,3 +15,5 @@ __pycache__/
 # page data and result tables: built from Statcast by the scripts (see README), not redistributed
 web/*_data.js
 output/*.csv
+explore/web/*_data.js
+explore/output/*.csv
